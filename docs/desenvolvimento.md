@@ -56,6 +56,40 @@ As configurações de desenvolvimento não são copiadas para a instalação.
 A instalação, o perfil normal e os pacotes publicados não são atualizados por
 esse fluxo. A distribuição Release rejeita os argumentos de desenvolvimento.
 
+## Compilação local com UIAccess
+
+O UIAccess permite que o filtro de acessibilidade escureça interfaces do
+Windows como Alt+Tab, menu Iniciar e barra de tarefas. O ponteiro pode ser
+desenhado separadamente pelo sistema e conserva a cor configurada no Windows.
+
+No PowerShell do Windows, com o checkout em uma pasta local, use o SDK
+.NET 8 e um certificado Authenticode de assinatura de código em
+`Cert:\CurrentUser\My`, com chave privada e uma cadeia em que o Windows
+confie. Informe a impressão digital desse certificado ao executar:
+
+```powershell
+.\scripts\Build-LocalUiAccess.ps1 -Version 1.2.2 -CertificateThumbprint $thumbprint
+```
+
+A saída fica em `artifacts/local-uiaccess-1.2.2/publish`. A versão local
+requer o .NET Desktop Runtime 8 x64. O script compila e assina. A instalação,
+a confiança no certificado e a troca do atalho são passos administrativos
+separados. O manifesto padrão e o fluxo de Release do projeto permanecem iguais.
+
+Para usar o pacote, encerre a instalação atual pela bandeja e preserve a
+pasta antiga, o atalho, a entrada de inicialização e o perfil. Instale os
+arquivos juntos em uma pasta protegida sob **Arquivos de Programas** e
+aponte o atalho e o início automático para esse executável (use `--startup`
+na entrada de inicialização habilitada). O perfil normal continua em
+`%LOCALAPPDATA%\ShadeFlow`. Em caso de falha, volte o atalho e a entrada de
+inicialização para a instalação anterior.
+
+Antes de adotar o pacote, confirme o UIAccess no processo e verifique o
+Alt+Tab, o menu Iniciar e a barra de tarefas com o filtro ativo. Confira
+também a abertura pelo atalho e no próximo login. Consulte os
+[requisitos de UIAccess da Microsoft](https://learn.microsoft.com/en-us/windows/win32/winauto/uiauto-securityoverview)
+para a validação da assinatura e do local de instalação.
+
 ## Verificações pontuais
 
 ```bash
