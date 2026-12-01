@@ -1,0 +1,40 @@
+<Window x:Class="ShadeFlow.Views.BrightnessIndicatorWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:shell="clr-namespace:System.Windows.Shell;assembly=PresentationFramework"
+        Title="ShadeFlow — Indicador de brilho" WindowStyle="SingleBorderWindow" ResizeMode="CanMinimize"
+        Topmost="True" ShowInTaskbar="False" ShowActivated="False" Focusable="False" IsHitTestVisible="False"
+        WindowStartupLocation="Manual" Width="194" Height="49" UseLayoutRounding="True">
+    <Window.Resources>
+        <SolidColorBrush x:Key="BrightnessIndicatorBackgroundBrush" Color="{StaticResource DarkBackgroundColor}" />
+    </Window.Resources>
+    <shell:WindowChrome.WindowChrome>
+        <shell:WindowChrome CaptionHeight="0" GlassFrameThickness="-1" ResizeBorderThickness="0"
+                            UseAeroCaptionButtons="False" />
+    </shell:WindowChrome.WindowChrome>
+    <Border Padding="12,0" Background="{DynamicResource ShadeQuickTintBrush}" BorderBrush="#26FFFFFF" BorderThickness="1" CornerRadius="10">
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="30" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="40" />
+            </Grid.ColumnDefinitions>
+            <Viewbox Width="16" Height="16" HorizontalAlignment="Left" VerticalAlignment="Center">
+                <Path Stroke="White" StrokeThickness="1.5"
+                      StrokeStartLineCap="Round" StrokeEndLineCap="Round"
+                      Data="M 12,7 A 5,5 0 1 1 12,17 A 5,5 0 1 1 12,7 M 12,2 L 12,4 M 12,20 L 12,22 M 2,12 L 4,12 M 20,12 L 22,12 M 5,5 L 6.5,6.5 M 17.5,17.5 L 19,19 M 5,19 L 6.5,17.5 M 17.5,6.5 L 19,5" />
+            </Viewbox>
+            <Grid Grid.Column="1" Height="4" VerticalAlignment="Center">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition x:Name="FilledColumn" Width="0*" />
+                    <ColumnDefinition x:Name="RemainingColumn" Width="*" />
+                </Grid.ColumnDefinitions>
+                <Border Grid.ColumnSpan="2" CornerRadius="2" Background="#59FFFFFF" />
+                <Border CornerRadius="2" Background="{DynamicResource ShadeAccentBrush}" />
+            </Grid>
+            <TextBlock x:Name="PercentText" Grid.Column="2" HorizontalAlignment="Right" VerticalAlignment="Center"
+                       FontFamily="{DynamicResource ShadeFont}" FontSize="14" FontWeight="SemiBold"
+                       Foreground="White" />
+        </Grid>
+    </Border>
+</Window>

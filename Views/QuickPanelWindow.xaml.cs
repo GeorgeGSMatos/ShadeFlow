@@ -11,11 +11,6 @@ public sealed record QuickPanelAutomationState(string Title, string Detail, bool
 
 public partial class QuickPanelWindow : Window
 {
-    // Start with an eligible standard HWND so Windhawk sees it during creation.
-    // Before first display, retain WS_POPUPWINDOW eligibility while removing the
-    // caption/minimize/maximize/resize styles. WindowChrome owns the client frame.
-    private const int GwlStyle = -16;
-    private const long PopupWindowStyle = 0x80880000L; // WS_POPUP | WS_BORDER | WS_SYSMENU
     private readonly IEnumerable<DisplayState> _displays;
     private readonly Func<QuickPanelAutomationState> _automation;
     private bool _sliderInteraction;
@@ -55,14 +50,8 @@ public partial class QuickPanelWindow : Window
         return 0;
     }
 
-    private void PrepareFlyoutFrame()
-    {
-        var handle = new WindowInteropHelper(this).Handle;
-        if (handle == 0) return;
-        var style = NativeMethods.GetWindowLongPtr(handle, GwlStyle).ToInt64();
-        var desired = (style & ~(0x00C00000L | 0x00070000L)) | PopupWindowStyle;
-        if (style != desired) NativeMethods.SetWindowLongPtr(handle, GwlStyle, new nint(desired));
-    }
+    private void PrepareFlyoutFrame() =>
+        WindowBackdropService.PrepareTransientFrame(new WindowInteropHelper(this).Handle);
 
     public void ShowAtCursor()
     {

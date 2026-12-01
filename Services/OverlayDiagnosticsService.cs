@@ -13,6 +13,7 @@ internal sealed class OverlayDiagnosticsService : IDisposable
 {
     private readonly Dispatcher _dispatcher;
     private readonly Func<IReadOnlyList<OverlayManager.DiagnosticTarget>> _targets;
+    private readonly Func<nint> _brightnessIndicatorHandle;
     private readonly DispatcherTimer _debounce;
     private readonly NativeMethods.WinEventProc _callback;
     private readonly HashSet<string> _pendingReasons = new(StringComparer.Ordinal);
@@ -25,10 +26,11 @@ internal sealed class OverlayDiagnosticsService : IDisposable
     private int _captureQueued;
 
     internal OverlayDiagnosticsService(Dispatcher dispatcher,
-        Func<IReadOnlyList<OverlayManager.DiagnosticTarget>> targets)
+        Func<IReadOnlyList<OverlayManager.DiagnosticTarget>> targets, Func<nint> brightnessIndicatorHandle)
     {
         _dispatcher = dispatcher;
         _targets = targets;
+        _brightnessIndicatorHandle = brightnessIndicatorHandle;
         _callback = OnWinEvent;
         _debounce = new DispatcherTimer(DispatcherPriority.Background, dispatcher)
         {
@@ -128,8 +130,9 @@ internal sealed class OverlayDiagnosticsService : IDisposable
             }
 
             var overlayHandles = targets.Select(t => t.Handle).ToHashSet();
-            // Preserve Quick Panel and existing topmost ShadeFlow dialogs above the filter.
-            var ownTopmost = order.Where(hwnd => !overlayHandles.Contains(hwnd) &&
+            // Preserve interactive windows above the filter, but keep the indicator dimmed.
+            var indicator = _brightnessIndicatorHandle();
+            var ownTopmost = order.Where(hwnd => hwnd != indicator && !overlayHandles.Contains(hwnd) &&
                 NativeMethods.GetWindowThreadProcessId(hwnd, out var pid) != 0 && pid == (uint)Environment.ProcessId &&
                 (NativeMethods.GetWindowLongPtr(hwnd, NativeMethods.GwlExStyle).ToInt64() & NativeMethods.WsExTopmost) != 0).ToArray();
             foreach (var target in affected)

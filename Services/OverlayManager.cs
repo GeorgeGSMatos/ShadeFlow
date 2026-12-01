@@ -130,6 +130,9 @@ public sealed class OverlayManager : IDisposable
         foreach (var pair in targets) _brightnessByStableId[pair.Key] = Math.Clamp(pair.Value, 0, 100);
     }
 
+    internal nint GetOverlayHandle(string displayId) =>
+        _overlays.TryGetValue(displayId, out var overlay) ? overlay.NativeHandle : 0;
+
     internal IReadOnlyList<DiagnosticTarget> GetDiagnosticTargets() => _overlays
         .Select(pair => new DiagnosticTarget(pair.Key, pair.Value.NativeHandle,
             pair.Value.PhysicalBounds, pair.Value.Opacity))

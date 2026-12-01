@@ -3,12 +3,14 @@ using System.ComponentModel;
 using System.Windows;
 using ShadeFlow.Models;
 using ShadeFlow.Services;
+using ShadeFlow.Views;
 
 namespace ShadeFlow;
 
 public partial class MainWindow
 {
     private BrightnessTransitionService _transition = null!;
+    private BrightnessIndicatorWindow? _brightnessIndicator;
     private readonly HashSet<DisplayState> _observedDisplays = new();
     private int _programmatic;
     private bool _manualOverride;
@@ -129,7 +131,37 @@ public partial class MainWindow
             case HotkeyAction.DecreaseBrightness: ChangeBrightness(-1); break;
             case HotkeyAction.RestoreBrightness: Restore(); break;
             case HotkeyAction.ResumeAutomation: ResumeAutomation(); break;
+            default: return;
         }
+
+        ShowBrightnessIndicator();
+    }
+
+    private void ShowBrightnessIndicator()
+    {
+        if (_resourcesDisposed || _overlays.Displays.Count == 0) return;
+        try
+        {
+            var workArea = QuickPanelPositioning.GetCursorWorkArea(out var deviceName);
+            var display = _overlays.Displays.FirstOrDefault(item =>
+                string.Equals(item.Display.DeviceName, deviceName, StringComparison.OrdinalIgnoreCase));
+            if (display is null) return;
+
+            _brightnessIndicator ??= new BrightnessIndicatorWindow();
+            _brightnessIndicator.ShowLevel(display, workArea, _overlays.GetOverlayHandle(display.Display.Id));
+        }
+        catch (Exception ex)
+        {
+            LogError("Brightness indicator could not be shown; brightness was applied independently.", ex);
+            CloseBrightnessIndicator();
+        }
+    }
+
+    private void CloseBrightnessIndicator()
+    {
+        if (_brightnessIndicator is null) return;
+        TryCleanup(_brightnessIndicator.Close, "brightness indicator cleanup");
+        _brightnessIndicator = null;
     }
 
     private void DetachBrightnessControls()

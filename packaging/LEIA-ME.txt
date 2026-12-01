@@ -1,4 +1,4 @@
-ShadeFlow 1.2.1 - Windows 10/11 x64
+ShadeFlow 1.2.7 - Windows 10/11 x64
 
 Copyright © 2026 George GS Matos. Todos os direitos reservados.
 O uso deste software está sujeito ao EULA.txt incluído no pacote.
@@ -9,7 +9,7 @@ O .NET está incluído. Não mova somente o executável: mantenha todas as DLLs 
 Para iniciar com Windows, ative a opção nas Preferências após escolher a pasta definitiva.
 
 INSTALADOR
-Quando disponibilizado separadamente, execute ShadeFlow-1.2.1-win-x64-Setup.exe. Instala somente para seu usuário,
+Quando disponibilizado separadamente, execute ShadeFlow-1.2.7-win-x64-Setup.exe. Instala somente para seu usuário,
 em %LOCALAPPDATA%\Programs\ShadeFlow, sem exigir administrador.
 Encerre pelo tray antes de instalar, atualizar ou desinstalar.
 Se mudar da edição portátil para instalada, desligue Iniciar com Windows na antiga

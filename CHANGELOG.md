@@ -1,5 +1,11 @@
 # Histórico
 
+## 1.2.7 — 2026-11-30
+
+- Indicador temporário de brilho ao aumentar, diminuir, restaurar 100% ou retomar a automação pelos atalhos.
+- Exibe sol, barra e porcentagem na parte inferior do monitor sob o ponteiro e acompanha a transição da automação.
+- Usa uma moldura nativa compatível com Translucent Windows e fica atrás do filtro do monitor para escurecer junto com a tela.
+
 ## 1.2.1 — 2026-10-27
 
 - Quick Panel usa material Acrylic, moldura de cliente estendida e uma cor translúcida discreta.

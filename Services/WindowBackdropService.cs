@@ -30,6 +30,19 @@ public static class WindowBackdropService
     private static void TransientLoaded(object sender, RoutedEventArgs args)
     { if (sender is Window window) Apply(window, WindowBackdrop.TransientWindow, ThemeService.DetectDarkTheme()); }
 
+    private const int GwlStyle = -16;
+    private const long PopupWindowStyle = 0x80880000L; // WS_POPUP | WS_BORDER | WS_SYSMENU
+    private const long CaptionAndResizeStyles = 0x00C00000L | 0x00070000L;
+
+    // Start with a standard HWND for window customizers, then retain a native border without a caption.
+    internal static void PrepareTransientFrame(nint handle)
+    {
+        if (handle == 0) return;
+        var style = NativeMethods.GetWindowLongPtr(handle, GwlStyle).ToInt64();
+        var desired = (style & ~CaptionAndResizeStyles) | PopupWindowStyle;
+        if (style != desired) NativeMethods.SetWindowLongPtr(handle, GwlStyle, new nint(desired));
+    }
+
     private const int DwmwaUseImmersiveDarkMode = 20;
     private const int DwmwaWindowCornerPreference = 33;
     private const int DwmwaSystemBackdropType = 38;
@@ -43,10 +56,11 @@ public static class WindowBackdropService
     [DllImport("dwmapi.dll")]
     private static extern int DwmExtendFrameIntoClientArea(nint hwnd, ref Margins margins);
 
-    public static void Apply(Window window, WindowBackdrop backdrop, bool darkMode)
+    public static void Apply(Window window, WindowBackdrop backdrop, bool darkMode,
+        string fallbackBackgroundKey = "ShadeBackgroundBrush")
     {
         // Keep an opaque, themed fallback until native composition has actually succeeded.
-        window.SetResourceReference(Window.BackgroundProperty, "ShadeBackgroundBrush");
+        window.SetResourceReference(Window.BackgroundProperty, fallbackBackgroundKey);
         try
         {
             var handle = new WindowInteropHelper(window).Handle;

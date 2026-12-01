@@ -126,7 +126,11 @@ public partial class MainWindow : Window
         }
         _displays = new DisplayService(source);
         _displays.DisplaysChanged += OnDisplaysChanged;
-        try { _overlayDiagnostics = new OverlayDiagnosticsService(Dispatcher, _overlays.GetDiagnosticTargets); }
+        try
+        {
+            _overlayDiagnostics = new OverlayDiagnosticsService(Dispatcher, _overlays.GetDiagnosticTargets,
+                () => _brightnessIndicator?.NativeHandle ?? 0);
+        }
         catch (Exception ex) { LogError("Overlay recovery initialization failed; dimming remains available.", ex); }
         QueueRefreshDisplays();
         DisplayList.IsEnabled = true;
@@ -580,6 +584,7 @@ public partial class MainWindow : Window
 
         TryCleanup(_transition.Dispose, "transition cleanup");
         DetachBrightnessControls();
+        CloseBrightnessIndicator();
 
         // Each cleanup is attempted even if an earlier resource reports an error.
         if (_scheduler is not null)

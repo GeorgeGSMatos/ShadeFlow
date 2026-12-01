@@ -12,7 +12,7 @@ try {
     $targetExe = Join-Path $installDir 'ShadeFlow.exe'
     if ($sourceDir.TrimEnd('\') -eq $installDir.TrimEnd('\')) { throw 'Extraia o pacote em outra pasta antes de atualizar.' }
     $payload = Join-Path $sourceDir 'ShadeFlow.exe'
-    if (!(Test-Path $payload) -or (Get-Item $payload).VersionInfo.FileVersion -ne '1.2.1.0') { throw 'Pacote ShadeFlow 1.2.1 incompleto ou diferente do esperado.' }
+    if (!(Test-Path $payload) -or (Get-Item $payload).VersionInfo.FileVersion -ne '1.2.7.0') { throw 'Pacote ShadeFlow 1.2.7 incompleto ou diferente do esperado.' }
     if (!(Test-Path (Join-Path $sourceDir 'ShadeFlow.runtimeconfig.json'))) { throw 'Extraia o ZIP completo antes de atualizar.' }
     if (Get-Process ShadeFlow -ErrorAction SilentlyContinue) { throw 'Escolha Sair no tray do ShadeFlow e execute novamente. Nenhum processo foi encerrado.' }
     $sid = [Security.Principal.WindowsIdentity]::GetCurrent().User.Value

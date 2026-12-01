@@ -11,7 +11,7 @@
 - Ajuste o brilho visual de cada monitor ou vincule os ajustes.
 - Programe níveis de brilho ao longo do dia.
 - Salve presets para trabalho, jogos e uso noturno.
-- Capture atalhos globais pressionando a combinação desejada.
+- Capture atalhos globais pressionando a combinação desejada. Ao ajustar ou restaurar o brilho, ou retomar a automação pelo teclado, veja o nível no indicador temporário do monitor sob o ponteiro.
 - Acesse o painel rápido pela bandeja e restaure 100% quando precisar.
 
 Interface nativa WPF, tema escuro, ícones consistentes e animações que respeitam as preferências do Windows. Ajuda contextual na navegação; versão e autoria em **Configurações → Sobre**.
