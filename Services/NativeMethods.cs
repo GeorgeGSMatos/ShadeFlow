@@ -5,6 +5,7 @@ namespace ShadeFlow.Services;
 internal static class NativeMethods
 {
     internal const int GwlExStyle = -20;
+    internal const uint WdaExcludeFromCapture = 0x00000011;
     internal const long WsExTopmost = 0x8, WsExTransparent = 0x20, WsExToolWindow = 0x80,
         WsExLayered = 0x80000, WsExNoActivate = 0x08000000;
     internal const uint GwHwndNext = 2, GwHwndPrev = 3, GaRoot = 2;
@@ -95,6 +96,10 @@ internal static class NativeMethods
     [DllImport("user32.dll", SetLastError = true)]
     [return: MarshalAs(UnmanagedType.Bool)]
     internal static extern bool RegisterHotKey(nint hwnd, int id, uint modifiers, uint key);
+
+    [DllImport("user32.dll", SetLastError = true)]
+    [return: MarshalAs(UnmanagedType.Bool)]
+    internal static extern bool SetWindowDisplayAffinity(nint hwnd, uint affinity);
 
     [DllImport("user32.dll", SetLastError = true)]
     [return: MarshalAs(UnmanagedType.Bool)]

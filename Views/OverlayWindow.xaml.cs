@@ -39,6 +39,14 @@ public partial class OverlayWindow : Window
         // The manager assigned opacity before Show(). Place again while the HWND is being
         // initialized so the first composited frame is already at its physical monitor bounds.
         Place(_bounds);
+
+        // Before Windows 10 2004 this flag behaves like WDA_MONITOR, which can obscure captures.
+        if (OperatingSystem.IsWindowsVersionAtLeast(10, 0, 19041) &&
+            !NativeMethods.SetWindowDisplayAffinity(_handle, NativeMethods.WdaExcludeFromCapture))
+        {
+            var error = Marshal.GetLastWin32Error();
+            LogService.Current?.Warn($"Could not exclude the dimming overlay from capture (Windows error {error}).");
+        }
     }
 
     public void Place(DisplayBounds bounds)
