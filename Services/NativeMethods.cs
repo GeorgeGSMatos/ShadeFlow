@@ -6,6 +6,7 @@ internal static class NativeMethods
 {
     internal const int GwlExStyle = -20;
     internal const uint WdaExcludeFromCapture = 0x00000011;
+    internal const int DwmwaExcludedFromPeek = 12;
     internal const long WsExTopmost = 0x8, WsExTransparent = 0x20, WsExToolWindow = 0x80,
         WsExLayered = 0x80000, WsExNoActivate = 0x08000000;
     internal const uint GwHwndNext = 2, GwHwndPrev = 3, GaRoot = 2;

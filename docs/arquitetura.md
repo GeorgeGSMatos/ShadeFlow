@@ -12,7 +12,7 @@ Aplicativo Windows x64 com interface WPF e .NET 8. Não há backend remoto obrig
 | `Development` | Prévia isolada e recarga de desenvolvimento |
 | `Tests` e `scripts/VisualChecks` | Verificações de lógica e WPF isoladas |
 
-Os overlays fazem escurecimento visual por monitor e devem ser removidos ao encerrar. O agendador coordena horários e intervenções manuais. A captura de atalhos usa um hook de teclado apenas durante a captura explícita com a janela em primeiro plano; não mantém histórico de digitação.
+Os overlays fazem escurecimento visual por monitor e devem ser removidos ao encerrar. Cada overlay solicita ao Windows que o mantenha visível durante a prévia em tamanho real da barra de tarefas e que o exclua de capturas compatíveis. O agendador coordena horários e intervenções manuais. A captura de atalhos usa um hook de teclado apenas durante a captura explícita com a janela em primeiro plano; não mantém histórico de digitação.
 
 ## Perfis e ciclo de vida
 

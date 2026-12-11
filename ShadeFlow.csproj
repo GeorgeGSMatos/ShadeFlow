@@ -14,10 +14,10 @@
          WinForms is used only for NotifyIcon, so its forms-specific DPI analyzer is not applicable. -->
     <NoWarn>$(NoWarn);WFAC010</NoWarn>
     <ApplicationIcon>Assets/ShadeFlow.ico</ApplicationIcon>
-    <Version>1.2.7</Version>
-    <FileVersion>1.2.7.0</FileVersion>
-    <AssemblyVersion>1.2.7.0</AssemblyVersion>
-    <InformationalVersion>1.2.7</InformationalVersion>
+    <Version>1.2.9</Version>
+    <FileVersion>1.2.9.0</FileVersion>
+    <AssemblyVersion>1.2.9.0</AssemblyVersion>
+    <InformationalVersion>1.2.9</InformationalVersion>
     <Authors>George GS Matos</Authors>
     <Company>George GS Matos</Company>
     <Product>ShadeFlow</Product>

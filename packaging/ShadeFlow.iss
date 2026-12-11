@@ -1,14 +1,14 @@
 #ifndef ReleaseDir
-  #define ReleaseDir "..\artifacts\release-1.2.7"
+  #define ReleaseDir "..\artifacts\release-1.2.9"
 #endif
-#define AppVersion "1.2.7"
+#define AppVersion "1.2.9"
 
 [Setup]
 AppId={{77C13C2E-7FA8-4B5E-A9E7-83F36C4764F2}
 AppName=ShadeFlow
 AppVersion={#AppVersion}
 AppVerName=ShadeFlow {#AppVersion}
-VersionInfoVersion=1.2.7.0
+VersionInfoVersion=1.2.9.0
 AppPublisher=George GS Matos
 VersionInfoCompany=George GS Matos
 VersionInfoCopyright=Copyright © 2026 George GS Matos. All rights reserved.
@@ -22,7 +22,7 @@ DisableProgramGroupPage=yes
 UninstallDisplayIcon={app}\ShadeFlow.exe
 SetupIconFile=..\Assets\ShadeFlow.ico
 OutputDir={#ReleaseDir}
-OutputBaseFilename=ShadeFlow-1.2.7-win-x64-Setup
+OutputBaseFilename=ShadeFlow-1.2.9-win-x64-Setup
 Compression=lzma2
 SolidCompression=yes
 WizardStyle=modern

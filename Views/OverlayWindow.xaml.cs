@@ -40,6 +40,13 @@ public partial class OverlayWindow : Window
         // initialized so the first composited frame is already at its physical monitor bounds.
         Place(_bounds);
 
+        // Keep the filter visible when the taskbar shows another window's live preview.
+        var excludeFromPeek = 1; // Win32 BOOL TRUE.
+        var peekResult = NativeMethods.DwmSetWindowAttribute(_handle, NativeMethods.DwmwaExcludedFromPeek,
+            ref excludeFromPeek, sizeof(int));
+        if (peekResult < 0)
+            LogService.Current?.Warn($"Could not keep the dimming overlay visible during Peek (HRESULT 0x{peekResult:X8}).");
+
         // Before Windows 10 2004 this flag behaves like WDA_MONITOR, which can obscure captures.
         if (OperatingSystem.IsWindowsVersionAtLeast(10, 0, 19041) &&
             !NativeMethods.SetWindowDisplayAffinity(_handle, NativeMethods.WdaExcludeFromCapture))

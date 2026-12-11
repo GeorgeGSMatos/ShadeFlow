@@ -1,5 +1,10 @@
 # Histórico
 
+## 1.2.9 — 2026-12-11
+
+- Solicita ao Windows que mantenha o filtro visível durante a prévia em tamanho real da barra de tarefas.
+- Preserva a luminosidade original em ferramentas de captura compatíveis.
+
 ## 1.2.7 — 2026-11-30
 
 - Indicador temporário de brilho ao aumentar, diminuir, restaurar 100% ou retomar a automação pelos atalhos.
